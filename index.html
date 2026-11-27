@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sistem Presensi & Manajemen Santri</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Presensi Santri">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#eef0fb;--card:#fff;--tx:#1e293b;--mut:#64748b;--bd:#e2e8f0;--pri:#4f46e5;--prib:#e0e7ff;--ok:#059669;--sk:#d97706;--iz:#2563eb;--al:#dc2626;--hv:#f1f5f9;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--bd:#334155;--pri:#818cf8;--prib:#312e81;--hv:#273449;--ok:#34d399;--sk:#fbbf24;--iz:#60a5fa;--al:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f172a;--card:#1e293b;--tx:#e2e8f0;--mut:#94a3b8;--bd:#334155;--pri:#818cf8;--prib:#312e81;--hv:#273449;--ok:#34d399;--sk:#fbbf24;--iz:#60a5fa;--al:#f87171;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--tx);min-height:100%}
+.w{max-width:1100px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+h1,h2,h3{margin:0}h2{font-size:18px}h3{font-size:15px}
+.mut{color:var(--mut);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.sp{justify-content:space-between}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:2fr 1fr;gap:14px}@media(max-width:760px){.g2{grid-template-columns:1fr}}
+.st{border-radius:14px;padding:14px;color:#fff}.st b{font-size:28px;display:block}.st span{font-size:12px;opacity:.9}
+.s-H{background:#059669}.s-S{background:#d97706}.s-I{background:#2563eb}.s-A{background:#dc2626}.s-B{background:#64748b}
+input,select,textarea,button{font:inherit;color:inherit}
+input,select,textarea{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;width:100%}
+.row input,.row select{width:auto}
+button{cursor:pointer;border:1px solid var(--bd);background:var(--card);border-radius:10px;padding:9px 14px;font-weight:600}
+button:hover{background:var(--hv)}
+.pri{background:var(--pri);border-color:var(--pri);color:#fff}.pri:hover{background:var(--pri);opacity:.9}
+.dng{color:var(--al)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}
+th{background:var(--hv);font-size:12px;color:var(--mut)}
+.rk th,.rk td{border:1px solid var(--bd);padding:4px 5px;text-align:center;font-size:11px}.rk td:nth-child(2){text-align:left}
+.seg{display:inline-flex}.seg button{border-radius:0;padding:5px 12px;margin-left:-1px}
+.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
+.seg .on-H{background:#059669;color:#fff;border-color:#059669}.seg .on-S{background:#d97706;color:#fff;border-color:#d97706}
+.seg .on-I{background:#2563eb;color:#fff;border-color:#2563eb}.seg .on-A{background:#dc2626;color:#fff;border-color:#dc2626}
+.bars{display:flex;align-items:flex-end;gap:8px;height:170px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mut)}
+.bars i{display:block;background:var(--pri);border-radius:6px 6px 0 0;margin-bottom:4px;min-height:2px}
+.dn{width:150px;height:150px;border-radius:50%;margin:8px auto;display:grid;place-items:center}
+.dn span{width:94px;height:94px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:20px}
+.cam{position:relative;background:#0f172a;border-radius:18px;aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;border:3px solid var(--bd);margin:14px 0}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam p{color:#94a3b8;font-size:13px;text-align:center;padding:10px}
+.cam.on{border-color:var(--pri)}.cam.on::after{content:'';position:absolute;left:0;right:0;height:3px;background:#10b981;box-shadow:0 0 14px #10b981;animation:sc 2s infinite ease-in-out}
+@keyframes sc{0%,100%{top:0}50%{top:98%}}
+.big{font-size:17px;padding:14px;width:100%}.big[disabled]{opacity:.45;cursor:not-allowed}
+.ok{background:#059669;border-color:#059669;color:#fff}.ok:hover{background:#059669}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.6);display:grid;place-items:center;padding:16px;z-index:50}
+.md{background:var(--card);border-radius:18px;padding:22px;max-width:400px;width:100%;max-height:90vh;overflow:auto}
+.md label{display:block;font-size:12px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+.po{display:none}
+@media print{body{background:#fff;color:#000}.np{display:none!important}.po{display:block}.card{border:0;padding:0}.rk th,.rk td{border-color:#000;color:#000}}
+</style>
+</head>
+<body>
+<div class="w" id="app"></div>
+<div id="mo"></div>
+<script>
+const K='psn:v1';
+const NAMA=["BALYA","FAREL","KAKA","ZIDNI","AKBAR","LUTFI (A)","RAJA","ILHAM","DANISH","DAFFA","LUTHFI (B)","KENZIE","SURYA","ANDRA","IKMAL","HABIBI","JUANG","NIZAM","YUSUF","FADIL","AFFAN","DANIEL","ARIF","FAHMI","ZULFIKAR","GHANA","DONI","BRILIAN","ABIL","RAVI","ADIL","PUTRA","PARVEZ","ZAKKY","RIZKI"];
+const DEF=()=>({santri:NAMA.map((n,i)=>({id:'S'+String(i+1).padStart(3,'0'),nama:n,kelas:'Ula',kamar:'-'})),
+set:{ponpes:'PP. APIS AL IDRISY 2 JEMBER',alamat:'Jember, Jawa Timur',pengasuh:'',pengurus:'',pin:'1828'},log:{}});
+const KELAS=['Ula','Wustha','Ulya'],ST={H:'Hadir',S:'Sakit',I:'Izin',A:'Alfa'};
+const BLN=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+let D,view=location.hash==='#admin'?'admin':'presensi',authed=false,page='dash',draft={},dDate,fKelas='all',rB,rT,stream=null;
+const $=id=>document.getElementById(id);
+const API='https://script.google.com/macros/s/AKfycbzGRRcoDBxqcugUbH9QWD2TC2oEXj4wwgzlkZ_S0DaIvRUIV7RQZcniNfmvXNOfNmXF7A/exec'; // Mode GitHub Pages: isi dengan URL Web App Apps Script (berakhiran /exec). Kosong = mode lokal.
+const EMB=typeof google!=='undefined'&&!!google.script&&!!google.script.run;
+const GAS=EMB||!!API;let PIN='';
+const rpc=(f,...a)=>EMB?new Promise((ok,no)=>google.script.run.withSuccessHandler(ok).withFailureHandler(no)[f](...a)):fetch(API,{method:'POST',body:JSON.stringify({fn:f,args:a})}).then(r=>r.json()).then(j=>{if(!j.ok)throw new Error(j.error);return j.data});
+const push=(f,...a)=>{if(!GAS)return save();return rpc(f,...a).catch(()=>info('Gagal sinkron','Perubahan belum tersimpan ke Google Sheet. Periksa koneksi lalu coba lagi.'))};
+const e=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dk=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const hm=()=>new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+function load(){try{const r=localStorage.getItem(K);D=r?JSON.parse(r):DEF();if(D.set.pin==='1234')D.set.pin='1828';delete D.set.hook}catch(x){D=DEF()}}
+async function pull(){const r=await rpc('getData');if(!r.santri.length){r.santri=DEF().santri;rpc('seedSantri',r.santri)}D={santri:r.santri,set:{...DEF().set,...r.set,pin:''},log:r.log}}
+function save(){if(GAS)return;try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}}
+function count(date){const c={H:0,S:0,I:0,A:0},l=D.log[date]||{};D.santri.forEach(s=>{const v=l[s.id]?.s;if(v)c[v]++});c.B=D.santri.length-c.H-c.S-c.I-c.A;return c}
+addEventListener('storage',x=>{if(x.key===K){load();view==='admin'&&authed?admin():fillSel()}});
+addEventListener('hashchange',()=>{view=location.hash==='#admin'?'admin':'presensi';stopCam();render()});
+function go(v){location.hash=v==='admin'?'admin':'presensi'}
+function render(){view==='admin'?(authed?admin():login()):terminal()}
+
+/* ---------- MODAL ---------- */
+function modal(h){$('mo').innerHTML='<div class="ov"><div class="md">'+h+'</div></div>'}
+function closeM(){$('mo').innerHTML=''}
+function info(t,m){modal('<h3>'+e(t)+'</h3><p class="mut">'+e(m)+'</p><button class="pri big" onclick="closeM()">OK</button>')}
+
+/* ---------- TERMINAL PRESENSI ---------- */
+function terminal(){
+$('app').innerHTML=`<div class="card row sp" style="border-top:4px solid var(--pri)"><div><h1 style="font-size:20px">${e(D.set.ponpes)}</h1><div class="mut">Terminal Presensi Online Santri</div></div><div class="mut" id="clk"></div></div>
+<div class="card" style="max-width:560px;margin:0 auto"><h2 style="text-align:center">Presensi Santri</h2><p class="mut" style="text-align:center">Pilih nama, buka kamera, lalu tekan Hadir.</p>
+<label class="mut">Pilih nama santri</label><select id="sel" onchange="onSel()"></select>
+<div class="cam" id="cam"><video id="vid" autoplay playsinline muted></video><p id="ph">Kamera menunggu pemilihan santri</p></div>
+<div class="row" style="gap:10px"><button id="bc" class="big" style="flex:1" onclick="toggleCam()" disabled>Buka Kamera</button><button id="bh" class="big ok" style="flex:1" onclick="hadir()" disabled>HADIR SEKARANG</button></div></div>
+<div class="np" style="text-align:center;margin-top:6px"><button onclick="go('admin')">Masuk Admin</button></div>`;
+fillSel();tick();
+}
+function tick(){const c=$('clk');if(!c)return;c.textContent=new Date().toLocaleTimeString('id-ID')+' WIB';setTimeout(tick,1000)}
+function fillSel(){const s=$('sel');if(!s)return;const v=s.value,l=D.log[dk()]||{};
+s.innerHTML='<option value="">-- Pilih nama Anda --</option>'+D.santri.map(x=>{const d=l[x.id];return `<option value="${e(x.id)}" ${d?'disabled':''}>${e(x.nama)}${d?' ✓ sudah '+(ST[d.s]||'').toLowerCase():''}</option>`}).join('');
+s.value=l[v]?'':v;onSel()}
+function onSel(){const v=$('sel').value;$('bc').disabled=!v;if(!v)stopCam()}
+async function toggleCam(){
+if(stream)return stopCam();
+try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'}});$('vid').srcObject=stream;$('ph').style.display='none';$('cam').classList.add('on');$('bc').textContent='Tutup Kamera';$('bh').disabled=false}
+catch(x){info('Kamera tidak tersedia','Akses kamera ditolak atau perangkat kamera tidak ditemukan.')}}
+function stopCam(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}
+if($('cam')){$('vid').srcObject=null;$('ph').style.display='';$('cam').classList.remove('on');$('bc').textContent='Buka Kamera';$('bh').disabled=true}}
+function hadir(){
+const id=$('sel').value,s=D.santri.find(x=>x.id===id);if(!s)return;
+const d=dk(),t=hm();(D.log[d]=D.log[d]||{})[id]={s:'H',t,src:'terminal'};push('markPresent',id);
+const w=new Date().toLocaleString('id-ID',{dateStyle:'full',timeStyle:'medium'});
+modal(`<div style="text-align:center"><h3>${e(D.set.ponpes)}</h3><p class="mut">Bukti Presensi Digital</p></div><div style="border-top:1px dashed var(--bd);border-bottom:1px dashed var(--bd);padding:12px 0;margin:12px 0"><p class="mut">Waktu:<br><b style="color:var(--tx)">${e(w)}</b></p><p class="mut">Nama santri:<br><b style="color:var(--pri);font-size:18px">${e(s.nama)}</b></p><p class="mut">Status: <b style="color:var(--ok)">Tercatat Hadir${GAS?' · tersimpan di Sheet':''}</b></p></div><div class="row"><button style="flex:1" onclick="closeM()">Tutup</button><button class="ok" style="flex:1" onclick="window.print()">Cetak</button></div>`);
+stopCam();$('sel').value='';fillSel()}
+
+/* ---------- ADMIN ---------- */
+function login(){
+$('app').innerHTML=`<div class="card" style="max-width:340px;margin:60px auto;text-align:center"><h2>Login Admin</h2><p class="mut">Masukkan PIN admin</p><input id="pin" type="password" inputmode="numeric" placeholder="PIN" style="text-align:center;margin:8px 0" onkeydown="if(event.key==='Enter')doLogin()"><button class="pri big" onclick="doLogin()">Masuk</button><p><button onclick="go('presensi')">← Terminal presensi</button></p></div>`}
+async function doLogin(){const p=$('pin').value;let ok;try{ok=GAS?await rpc('login',p):p===D.set.pin}catch(x){return info('Gagal terhubung','Tidak dapat menghubungi Google Sheet.')}
+if(ok){PIN=p;authed=true;dDate=dk();loadDraft();admin()}else{$('pin').value='';info('PIN salah','Coba lagi.')}}
+const TABS=[['dash','Dashboard'],['input','Input Absensi'],['rekap','Rekap Bulanan'],['santri','Data Santri'],['set','Pengaturan']];
+function admin(){
+const h=`<div class="card row sp np"><div><h1 style="font-size:19px">${e(D.set.ponpes)}</h1><div class="mut">Manajemen Admin</div></div><div class="row"><button onclick="go('presensi')">Terminal presensi</button><button onclick="authed=false;render()">Keluar</button></div></div>
+<div class="tabs np">${TABS.map(t=>`<button class="${page===t[0]?'on':''}" onclick="page='${t[0]}';admin()">${t[1]}</button>`).join('')}</div>`;
+$('app').innerHTML=h+({dash:pDash,input:pInput,rekap:pRekap,santri:pSantri,set:pSet}[page])()}
+
+function pDash(){
+const d=dk(),c=count(d),n=D.santri.length||1,l=D.log[d]||{};
+const wk=[...Array(7)].map((_,i)=>{const x=new Date();x.setDate(x.getDate()-6+i);const k=dk(x),cc=count(k);return{l:['Min','Sen','Sel','Rab','Kam','Jum','Sab'][x.getDay()],p:Math.round(cc.H/n*100)}});
+let a=0;const seg=['H','S','I','A','B'].map(k=>{const v=c[k]/n*360,col={H:'#059669',S:'#d97706',I:'#2563eb',A:'#dc2626',B:'#94a3b8'}[k],r=`${col} ${a}deg ${a+v}deg`;a+=v;return r}).join(',');
+const rec=Object.entries(l).filter(([,v])=>v.src==='terminal').sort((x,y)=>y[1].t.localeCompare(x[1].t)).slice(0,8);
+return `<div class="card"><h2>${e(D.set.ponpes)}</h2><div class="mut">${e(D.set.alamat)}${D.set.pengasuh?' · Pengasuh: '+e(D.set.pengasuh):''} · ${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div></div>
+<div class="g4">${['H','S','I','A','B'].map(k=>`<div class="st s-${k}"><span>${ST[k]||'Belum absen'}</span><b>${c[k]}</b></div>`).join('')}</div>
+<div class="g2"><div class="card"><h3>Kehadiran 7 hari terakhir (%)</h3><div class="bars" style="margin-top:14px">${wk.map(x=>`<div><i style="height:${x.p*1.4}px"></i>${x.p}<br>${x.l}</div>`).join('')}</div></div>
+<div class="card"><h3>Hari ini</h3><div class="dn" style="background:conic-gradient(${seg})"><span>${Math.round(c.H/n*100)}%</span></div></div></div>
+<div class="card"><h3>Presensi terminal terbaru</h3>${rec.length?`<div class="tw"><table><tbody>${rec.map(([id,v])=>`<tr><td>${v.t}</td><td>${e(D.santri.find(s=>s.id===id)?.nama||id)}</td><td style="color:var(--ok)">Hadir</td></tr>`).join('')}</tbody></table></div>`:'<p class="mut">Belum ada presensi dari terminal hari ini.</p>'}</div>`}
+
+function loadDraft(){draft={};const l=D.log[dDate]||{};for(const k in l)draft[k]=l[k].s}
+function pInput(){
+const rows=D.santri.filter(s=>fKelas==='all'||s.kelas===fKelas),l=D.log[dDate]||{};
+return `<div class="card"><div class="row sp"><h2>Absensi Harian</h2><div class="row"><input type="date" value="${dDate}" onchange="dDate=this.value;loadDraft();admin()"><select onchange="fKelas=this.value;admin()"><option value="all">Semua kelas</option>${KELAS.map(k=>`<option ${fKelas===k?'selected':''}>${k}</option>`).join('')}</select></div></div>
+<div class="tw"><table><thead><tr><th>No</th><th>Nama</th><th>Kelas</th><th>Masuk</th><th>Status</th></tr></thead><tbody>${rows.map((s,i)=>`<tr><td>${i+1}</td><td>${e(s.nama)}</td><td>${e(s.kelas)}</td><td class="mut">${l[s.id]?.t?e(l[s.id].t)+(l[s.id].src==='terminal'?' · terminal':''):'-'}</td><td><div class="seg">${Object.keys(ST).map(k=>`<button class="${draft[s.id]===k?'on-'+k:''}" onclick="setSt('${s.id}','${k}')">${k}</button>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>
+<div class="row sp" style="margin-top:14px"><button onclick="rows_all()">Tandai yang belum = Hadir</button><button class="pri" onclick="saveAbs()">Simpan Absensi</button></div></div>`}
+function setSt(id,k){draft[id]=draft[id]===k?undefined:k;if(!draft[id])delete draft[id];admin()}
+function rows_all(){D.santri.filter(s=>fKelas==='all'||s.kelas===fKelas).forEach(s=>{if(!draft[s.id])draft[s.id]='H'});admin()}
+function saveAbs(){const old=D.log[dDate]||{},n={};
+for(const id in draft)n[id]=old[id]?{...old[id],s:draft[id]}:{s:draft[id],t:'',src:'admin'};
+D.log[dDate]=n;push('saveDay',PIN,dDate,n);info('Berhasil','Absensi tanggal '+dDate+' tersimpan.')}
+
+function pRekap(){
+const now=new Date();rB=rB??now.getMonth()+1;rT=rT??now.getFullYear();
+const nd=new Date(rT,rB,0).getDate(),days=[...Array(nd)].map((_,i)=>i+1);
+const body=D.santri.map((s,i)=>{const c={H:0,S:0,I:0,A:0};
+const cells=days.map(d=>{const v=D.log[rT+'-'+String(rB).padStart(2,'0')+'-'+String(d).padStart(2,'0')]?.[s.id]?.s;if(v)c[v]++;
+return `<td style="${v==='S'?'color:var(--sk)':v==='I'?'color:var(--iz)':v==='A'?'color:var(--al);font-weight:700':''}">${v==='H'?'•':v||''}</td>`}).join('');
+return `<tr><td>${i+1}</td><td>${e(s.nama)}</td>${cells}<td style="color:var(--ok);font-weight:700">${c.H}</td><td>${c.S}</td><td>${c.I}</td><td>${c.A}</td></tr>`}).join('');
+return `<div class="card"><div class="row sp np"><h2>Rekapitulasi Absensi</h2><div class="row"><select onchange="rB=+this.value;admin()">${BLN.map((m,i)=>`<option value="${i+1}" ${rB===i+1?'selected':''}>${m}</option>`).join('')}</select><select onchange="rT=+this.value;admin()">${[rT-1,rT,rT+1].map(y=>`<option ${y===rT?'selected':''}>${y}</option>`).join('')}</select><button class="pri" onclick="window.print()">Print</button></div></div>
+<div class="po" style="text-align:center;margin-bottom:12px"><h2>${e(D.set.ponpes)}</h2><div>${e(D.set.alamat)}</div><div>Pengasuh: ${e(D.set.pengasuh)} | Pengurus: ${e(D.set.pengurus)}</div><h3 style="margin-top:10px;text-decoration:underline">REKAPITULASI ABSENSI SANTRI</h3></div>
+<div class="mut" style="margin:8px 0">Bulan: ${BLN[rB-1]} ${rT}</div>
+<div class="tw"><table class="rk"><thead><tr><th>No</th><th>Nama</th>${days.map(d=>`<th>${d}</th>`).join('')}<th>H</th><th>S</th><th>I</th><th>A</th></tr></thead><tbody>${body}</tbody></table></div>
+<div class="po" style="margin-top:40px;text-align:right">Pengurus Pondok,<br><br><br><br><u><b>${e(D.set.pengurus)}</b></u></div></div>`}
+
+function pSantri(){return `<div class="card"><div class="row sp"><h2>Manajemen Data Santri (${D.santri.length})</h2><button class="pri" onclick="fSantri()">+ Tambah Santri</button></div>
+<div class="tw"><table><thead><tr><th>ID</th><th>Nama</th><th>Kelas</th><th>Kamar</th><th></th></tr></thead><tbody>${D.santri.map(s=>`<tr><td class="mut">${e(s.id)}</td><td>${e(s.nama)}</td><td>${e(s.kelas)}</td><td>${e(s.kamar)}</td><td style="text-align:right"><button onclick="fSantri('${s.id}')">Edit</button> <button class="dng" onclick="delS('${s.id}')">Hapus</button></td></tr>`).join('')}</tbody></table></div></div>`}
+function fSantri(id){const s=D.santri.find(x=>x.id===id)||{nama:'',kelas:'Ula',kamar:''};
+modal(`<h3>${id?'Edit':'Tambah'} Santri</h3><label>Nama lengkap</label><input id="fn" value="${e(s.nama)}"><label>Kelas</label><select id="fk">${KELAS.map(k=>`<option ${s.kelas===k?'selected':''}>${k}</option>`).join('')}</select><label>Kamar</label><input id="fm" value="${e(s.kamar)}"><div class="row" style="margin-top:16px"><button style="flex:1" onclick="closeM()">Batal</button><button class="pri" style="flex:1" onclick="saveS('${id||''}')">Simpan</button></div>`)}
+function saveS(id){const nama=$('fn').value.trim();if(!nama)return;const o={nama,kelas:$('fk').value,kamar:$('fm').value.trim()||'-'};
+if(id)Object.assign(D.santri.find(x=>x.id===id),o);else{const m=Math.max(0,...D.santri.map(x=>+x.id.slice(1)||0))+1;D.santri.push({id:'S'+String(m).padStart(3,'0'),...o})}
+push('saveSantri',PIN,D.santri);closeM();admin()}
+function delS(id){const s=D.santri.find(x=>x.id===id);modal(`<h3>Hapus santri?</h3><p class="mut">${e(s.nama)} akan dihapus dari daftar. Riwayat absensinya tidak ikut tampil di rekap.</p><div class="row"><button style="flex:1" onclick="closeM()">Batal</button><button class="pri" style="flex:1;background:var(--al);border-color:var(--al)" onclick="D.santri=D.santri.filter(x=>x.id!=='${id}');push('saveSantri',PIN,D.santri);closeM();admin()">Hapus</button></div>`)}
+
+function pSet(){const s=D.set;return `<div class="card" style="max-width:640px"><h2>Pengaturan</h2>
+<p class="mut">Identitas pondok dipakai di terminal presensi dan kop cetak rekap.</p>
+${[['ponpes','Nama pondok pesantren'],['alamat','Alamat'],['pengasuh','Nama pengasuh'],['pengurus','Nama pengurus (penanggung jawab absen)'],['pin','PIN admin'+(GAS?' (kosongkan jika tidak diganti)':'')]].map(([k,l])=>`<label class="mut" style="display:block;margin-top:10px">${l}</label><input id="c_${k}" value="${e(s[k])}">`).join('')}
+<div style="margin-top:14px"><button class="pri" onclick="saveSet()">Simpan Pengaturan</button></div>
+<div style="display:${GAS?'none':'block'}"><h3 style="margin-top:26px">Cadangan data</h3><p class="mut">Data tersimpan di browser ini. Salin teks cadangan untuk disimpan atau dipindahkan ke perangkat lain.</p>
+<textarea id="bk" rows="4" placeholder="Teks cadangan muncul di sini / tempel untuk impor"></textarea>
+<div class="row" style="margin-top:8px"><button onclick="$('bk').value=JSON.stringify(D)">Buat cadangan</button><button onclick="impor()">Impor</button><button class="dng" onclick="modal('<h3>Reset semua data?</h3><p class=mut>Santri, pengaturan, dan seluruh riwayat absensi kembali ke awal.</p><div class=row><button style=flex:1 onclick=closeM()>Batal</button><button class=pri style=flex:1 onclick=resetAll()>Reset</button></div>')">Reset data</button></div></div></div>`}
+function saveSet(){['ponpes','alamat','pengasuh','pengurus','pin'].forEach(k=>D.set[k]=$('c_'+k).value.trim());if(!GAS&&!D.set.pin)D.set.pin='1828';save();push('saveSettings',PIN,D.set);if(GAS&&D.set.pin){PIN=D.set.pin;D.set.pin=''}admin();info('Tersimpan','Pengaturan berhasil diperbarui.')}
+function impor(){try{const j=JSON.parse($('bk').value);if(!j.santri||!j.set||!j.log)throw 0;D=j;save();admin();info('Berhasil','Data berhasil diimpor.')}catch(x){info('Gagal','Teks cadangan tidak valid.')}}
+function resetAll(){D=DEF();save();closeM();admin()}
+
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+load();
+if(GAS){$('app').innerHTML='<p class="mut" style="text-align:center;margin-top:60px">Memuat data dari Google Sheet…</p>';
+pull().then(render).catch(()=>info('Gagal memuat','Tidak dapat membaca Google Sheet.'));
+setInterval(()=>{if($('mo').innerHTML||document.hidden)return;if(view==='admin'&&authed){if(page==='dash')pull().then(admin).catch(()=>{})}else if(view==='presensi')pull().then(fillSel).catch(()=>{})},30000)}else render();
+</script>
+</body>
+</html>
